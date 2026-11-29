@@ -84,8 +84,8 @@ public class ExtraArtist implements IIdentifiable<ExtraArtistKey> {
 		return role;
 	}
 
-	public void setRole(String rrole) {
-		this.role = rrole;
+	public void setRole(String role) {
+		this.role = role;
 	}
 	
 	@Override

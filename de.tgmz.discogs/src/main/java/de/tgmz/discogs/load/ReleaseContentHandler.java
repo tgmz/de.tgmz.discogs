@@ -493,7 +493,7 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 	}
 	private Set<Pair<String,String>> splitRoles(String allRoles) {
 		String[] split = allRoles.split(",\\s+");	// Split around commas
-		
+
 		if (split.length == 1) {
 			// No split occurred. Simply return a singleton of credit and detail
 			return Set.of(splitSingleRole(allRoles));
@@ -518,19 +518,23 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 		StringJoiner sj = new StringJoiner(", ");
 		
 		for (String singleRole : split) {
-			sj.add(singleRole);
+			if (StringUtils.isEmpty(singleRole)) {
+				LOG.debug("Empty role in {}", allRoles);
+			} else {
+				sj.add(singleRole);
 			
-			String temp = sj.toString().strip();
+				String temp = sj.toString().strip();
 			
-			if (p.test(temp)) { 
-				continue;	// Join again
+				if (p.test(temp)) { 
+					continue;	// Join again
+				}
+			
+				result.add(splitSingleRole(temp));
+
+				sj = new StringJoiner(", ");
 			}
-			
-			result.add(splitSingleRole(temp));
-
-			sj = new StringJoiner(", ");
 		}
-
+		
 		return result;
 	}
 	
