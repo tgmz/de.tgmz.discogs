@@ -17,7 +17,7 @@ import de.tgmz.discogs.load.factory.IFactory;
 import jakarta.persistence.EntityManager;
 
 /**
- * Utilityclass to replace all keys of a java.util.Map
+ * Utilityclass to replace all keys/values of a java.util.Map
  * @param <K> the type of the key
  * @param <V> the type of the value
  */

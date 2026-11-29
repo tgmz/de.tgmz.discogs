@@ -22,8 +22,6 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.TableGenerator;
 import jakarta.persistence.Transient;
 
@@ -36,9 +34,8 @@ public class Format implements Serializable {
 	@GeneratedValue(strategy = GenerationType.TABLE, generator = "format_gen")
 	@TableGenerator(name = "format_gen", allocationSize = 1, initialValue = 1)
 	private int id;
-	@ManyToOne
-	@JoinColumn(name = "name")
-	private FormatName name;
+	@Column(length = 32)
+	private String name;
 	private Float qty;
 	private String text;
 	@ElementCollection(fetch = FetchType.LAZY)
@@ -51,7 +48,7 @@ public class Format implements Serializable {
 		descriptions = new TreeSet<>();
 	}
 
-	public Format(FormatName name, Float qty, String text) {
+	public Format(String name, Float qty, String text) {
 		this();
 		
 		this.name = name;
@@ -59,11 +56,11 @@ public class Format implements Serializable {
 		this.text = StringUtils.left(text, 255);
 	}
 
-	public FormatName getName() {
+	public String getName() {
 		return name;
 	}
 
-	public void setName(FormatName name) {
+	public void setName(String name) {
 		this.name = name;
 	}
 

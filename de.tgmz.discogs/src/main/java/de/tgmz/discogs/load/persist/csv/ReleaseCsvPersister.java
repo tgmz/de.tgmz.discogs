@@ -18,14 +18,12 @@ import org.slf4j.LoggerFactory;
 import de.tgmz.discogs.domain.Artist;
 import de.tgmz.discogs.domain.ExtraArtist;
 import de.tgmz.discogs.domain.Format;
-import de.tgmz.discogs.domain.Genre;
 import de.tgmz.discogs.domain.Identifier;
 import de.tgmz.discogs.domain.Label;
 import de.tgmz.discogs.domain.Release;
 import de.tgmz.discogs.domain.ReleaseCompany;
 import de.tgmz.discogs.domain.ReleaseExtraArtist;
 import de.tgmz.discogs.domain.Series;
-import de.tgmz.discogs.domain.Style;
 import de.tgmz.discogs.domain.SubTrack;
 import de.tgmz.discogs.domain.Track;
 
@@ -38,13 +36,13 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 		super(filter
 				, threshold
 				, Table.Release, Table.Track, Table.SubTrack
-				, Table.Release_Track, Table.Track_SubTrack, Table.Release_Genre, Table.Release_Style, Table.Release_Artist
+				, Table.Release_Track, Table.Track_SubTrack, Table.Release_genres, Table.Release_styles, Table.Release_Artist
 				, Table.Series.useCache(120_000)
 				, Table.Track_Artist, Table.ReleaseExtraArtist, Table.ReleaseExtraArtist_applicableTracks
 				, Table.Track_ExtraArtist, Table.SubTrack_ExtraArtist, Table.ExtraArtist
 				, Table.Company.useCache(1_300_000), Table.EntityType.useCache(100)
 				, Table.Release_labels, Table.ReleaseCompany
-				, Table.Format, Table.Format_descriptions, Table.Release_Format, Table.FormatName, Table.format_gen
+				, Table.Format, Table.Format_descriptions, Table.Release_Format, Table.format_gen
 				, Table.Identifier, Table.Release_Identifier, Table.identifier_gen
 				, Table.artist_release_all.useCache(5_000_000)
 				, Table.label_release_all.useCache(1_500_000)
@@ -82,17 +80,17 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 			, r.getTitle()
 		);
 		
-		for (Genre g : r.getGenres()) {
-			pm.get(Table.Release_Genre).printRecord(
+		for (String g : r.getGenres()) {
+			pm.get(Table.Release_genres).printRecord(
 				r.getId()
-				, g.getId()
+				, g
 			);
 		}
 		
-		for (Style s : r.getStyles()) {
-			pm.get(Table.Release_Style).printRecord(
+		for (String s : r.getStyles()) {
+			pm.get(Table.Release_styles).printRecord(
 				r.getId()
-				, s.getId()
+				, s
 			);
 		}
 		
@@ -290,7 +288,7 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 		pm.get(Table.Format).printRecord(
 				fid
 				, f.getQty()
-				, f.getName().getId()
+				, f.getName()
 				, f.getText()
 			);
 				

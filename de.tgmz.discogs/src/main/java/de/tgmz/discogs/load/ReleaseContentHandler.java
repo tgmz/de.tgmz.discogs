@@ -31,8 +31,6 @@ import de.tgmz.discogs.domain.DataQuality;
 import de.tgmz.discogs.domain.EntityType;
 import de.tgmz.discogs.domain.ExtraArtist;
 import de.tgmz.discogs.domain.Format;
-import de.tgmz.discogs.domain.FormatName;
-import de.tgmz.discogs.domain.Genre;
 import de.tgmz.discogs.domain.IdentType;
 import de.tgmz.discogs.domain.Identifier;
 import de.tgmz.discogs.domain.Label;
@@ -41,7 +39,6 @@ import de.tgmz.discogs.domain.Release;
 import de.tgmz.discogs.domain.ReleaseCompany;
 import de.tgmz.discogs.domain.ReleaseExtraArtist;
 import de.tgmz.discogs.domain.Series;
-import de.tgmz.discogs.domain.Style;
 import de.tgmz.discogs.domain.SubTrack;
 import de.tgmz.discogs.domain.Track;
 import de.tgmz.discogs.load.persist.PersisterException;
@@ -171,7 +168,7 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			
 			break;
 		case "[releases, release, formats, format]":
-			format = new Format(new FormatName(attributes.getValue("name"))
+			format = new Format(attributes.getValue("name")
 					, Float.parseFloat(attributes.getValue("qty"))
 					, attributes.getValue("text"));
 			
@@ -257,11 +254,11 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			
 			break;
 		case "[releases, release, genres, genre]":
-			r.getGenres().add(new Genre(getChars()));
+			r.getGenres().add(getChars());
 			
 			break;
 		case "[releases, release, styles, style]":
-			r.getStyles().add(new Style(getChars()));
+			r.getStyles().add(getChars());
 			
 			break;
 		// extraartists

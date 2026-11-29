@@ -20,9 +20,7 @@ import org.xml.sax.SAXException;
 
 import de.tgmz.discogs.domain.Artist;
 import de.tgmz.discogs.domain.DataQuality;
-import de.tgmz.discogs.domain.Genre;
 import de.tgmz.discogs.domain.Master;
-import de.tgmz.discogs.domain.Style;
 import de.tgmz.discogs.load.persist.PersisterException;
 import de.tgmz.discogs.load.persist.PersisterFactoryImpl;
 
@@ -97,11 +95,11 @@ public class MasterContentHandler extends DiscogsContentHandler<Master> {
 			
 			break;
 		case "[masters, master, genres, genre]":
-			master.getGenres().add(new Genre(getChars()));
+			master.getGenres().add(getChars());
 			
 			break;
 		case "[masters, master, styles, style]":
-			master.getStyles().add(new Style(getChars()));
+			master.getStyles().add(getChars());
 			
 			break;
 		case "[masters, master, artists]":

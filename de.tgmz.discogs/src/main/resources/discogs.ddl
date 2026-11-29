@@ -19,8 +19,6 @@ create table Format (id integer not null, qty float(24), name varchar(32), text 
 create table Format_descriptions (Format_id integer not null, descriptions varchar(32), unique (Format_id, descriptions))
 create table format_gen (next_val bigint, sequence_name varchar(255) not null, primary key (sequence_name))
 insert into format_gen(sequence_name, next_val) values ('Format',1)
-create table FormatName (id varchar(32) not null, primary key (id))
-create table Genre (id varchar(31) not null, primary key (id))
 create table Identifier (_type smallint check ((_type between 0 and 13)), id integer not null, _description varchar(255), _value varchar(255), primary key (id))
 create table identifier_gen (next_val bigint, sequence_name varchar(255) not null, primary key (sequence_name))
 insert into identifier_gen(sequence_name, next_val) values ('Identifier',1)
@@ -28,21 +26,20 @@ create table Label (data_quality smallint check ((data_quality between 0 and 5))
 create table Label_Label (Label_id integer not null, subLabels_id integer not null, primary key (Label_id, subLabels_id))
 create table Master (data_quality smallint check ((data_quality between 0 and 5)), id integer not null, published integer, albumArtist varchar(512), title varchar(255), primary key (id))
 create table Master_Artist (Master_id integer not null, artists_id integer not null, primary key (Master_id, artists_id))
-create table Master_Genre (Master_id integer not null, genres_id varchar(31) not null, primary key (Master_id, genres_id))
-create table Master_Style (Master_id integer not null, styles_id varchar(32) not null, primary key (Master_id, styles_id))
+create table Master_genres (Master_id integer not null, genres varchar(32), unique (Master_id, genres))
+create table Master_styles (Master_id integer not null, styles varchar(32), unique (Master_id, styles))
 create table Release (_main boolean not null, data_quality smallint check ((data_quality between 0 and 5)), id integer not null, master_id integer, series_id integer, released varchar(10), country varchar(64), albumArtist varchar(512), title varchar(255), primary key (id))
 create table Release_Artist (Release_id integer not null, artists_id integer not null, primary key (Release_id, artists_id))
 create table Release_Format (Release_id integer not null, formats_id integer not null unique)
-create table Release_Genre (Release_id integer not null, genres_id varchar(31) not null, primary key (Release_id, genres_id))
+create table Release_genres (Release_id integer not null, genres varchar(32), unique (Release_id, genres))
 create table Release_Identifier (Release_id integer not null, identifiers_id integer not null unique)
 create table Release_labels (Release_id integer not null, labels_KEY integer not null, catno varchar(128), primary key (Release_id, labels_KEY))
-create table Release_Style (Release_id integer not null, styles_id varchar(32) not null, primary key (Release_id, styles_id))
+create table Release_styles (Release_id integer not null, styles varchar(32), unique (Release_id, styles))
 create table Release_Track (Release_id integer not null, tracklist_release_id integer not null, tracklist_sequence_id smallint not null, unique (tracklist_release_id, tracklist_sequence_id))
 create table ReleaseCompany (company_id integer not null, entityType_id smallint not null, release_id integer not null, constraint ReleaseCompany_pkey primary key (entityType_id, company_id, release_id))
 create table ReleaseExtraArtist (artist_id integer not null, release_id integer not null, credit_id varchar(255) not null, detail_id varchar(255) not null, constraint ReleaseExtraArtist_pkey primary key (release_id, credit_id, detail_id, artist_id))
 create table ReleaseExtraArtist_applicableTracks (ReleaseExtraArtist_artist_id integer not null, ReleaseExtraArtist_release_id integer not null, ReleaseExtraArtist_credit_id varchar(255) not null, ReleaseExtraArtist_detail_id varchar(255) not null, applicableTracks varchar(255), unique (ReleaseExtraArtist_artist_id, ReleaseExtraArtist_credit_id, ReleaseExtraArtist_detail_id, ReleaseExtraArtist_release_id, applicableTracks))
 create table Series (id integer not null, catno varchar(64), name varchar(255), primary key (id))
-create table Style (id varchar(32) not null, primary key (id))
 create table SubTrack (release_id integer not null, sequence_id smallint not null, subtracknumber_id smallint not null, duration varchar(10), title varchar(512), position varchar(255), primary key (release_id, sequence_id, subtracknumber_id))
 create table SubTrack_ExtraArtist (SubTrack_release_id integer not null, SubTrack_sequence_id smallint not null, SubTrack_subtracknumber_id smallint not null, extraArtists_artist_id integer not null, extraArtists_credit_id varchar(128) not null, extraArtists_detail_id varchar(255) not null, constraint SubTrack_ExtraArtist_pkey unique (SubTrack_release_id, SubTrack_sequence_id, SubTrack_subtracknumber_id, extraArtists_artist_id, extraArtists_credit_id, extraArtists_detail_id))
 create table Track (release_id integer not null, sequence_id smallint not null, trackNumber smallint not null, duration varchar(128), title varchar(512), position varchar(255), primary key (release_id, sequence_id))
@@ -68,31 +65,26 @@ alter table if exists artist_members add constraint FKrjgdr26d3xnj2xu9ayxv2cae2 
 alter table if exists artist_members add constraint FKiyrt8iqdbp51nqh55kr19x5n3 foreign key (Artist_id) references Artist
 alter table if exists Artist_variations add constraint FKrki9786wlsmogjq85ssqll25j foreign key (Artist_id) references Artist
 alter table if exists ExtraArtist add constraint FK4dgigpw7yg0pkadbpitorqkaj foreign key (artist_id) references Artist
-alter table if exists Format add constraint FKns8n4o60yvpdbxtybn1kooukc foreign key (name) references FormatName
 alter table if exists Format_descriptions add constraint FKduoc80owico3gub8yr6qokedi foreign key (Format_id) references Format
 alter table if exists Label add constraint FKdecmav21lxstcu445twxnghd8 foreign key (parentLabel_id) references Label
 alter table if exists Label_Label add constraint FKcsnyi4muwxxgtjlehg6hjgbiq foreign key (subLabels_id) references Label
 alter table if exists Label_Label add constraint FK3fnkr733992ywq1wd0poxxxbv foreign key (Label_id) references Label
 alter table if exists Master_Artist add constraint FKsjc60rjhpsy6u3lpuh94ekco7 foreign key (artists_id) references Artist
 alter table if exists Master_Artist add constraint FKe5ks2nepjou9dxjya4uv7a6m1 foreign key (Master_id) references Master
-alter table if exists Master_Genre add constraint FKsi7jqsjajj0gyi1o1icwka217 foreign key (genres_id) references Genre
-alter table if exists Master_Genre add constraint FKhlqekntv1a4quc5mtd1yuty39 foreign key (Master_id) references Master
-alter table if exists Master_Style add constraint FKith9t44bcfuw7y4reh6jv08pb foreign key (styles_id) references Style
-alter table if exists Master_Style add constraint FKdfuln42s0ie5cpki8p762hrb1 foreign key (Master_id) references Master
+alter table if exists Master_genres add constraint FKin399tneue5lftmpghdgaojrg foreign key (Master_id) references Master
+alter table if exists Master_styles add constraint FK1f5a4f6v7xfno2r4x9y7ayq9s foreign key (Master_id) references Master
 alter table if exists Release add constraint FK8gixt7pw3n2amghs1nemj3mcm foreign key (master_id) references Master
 alter table if exists Release add constraint FK3hr6u3mck4xpt1ya4sftjbohc foreign key (series_id) references Series
 alter table if exists Release_Artist add constraint FKmfjrsxqbuey6t1pvlo2txe2x0 foreign key (artists_id) references Artist
 alter table if exists Release_Artist add constraint FKgqgy8p1cuooxlyu04229f7u3c foreign key (Release_id) references Release
 alter table if exists Release_Format add constraint FK7xusesury62xvm0sb24xw66y8 foreign key (formats_id) references Format
 alter table if exists Release_Format add constraint FKmqmurqv4284ssyx79dofa8oln foreign key (Release_id) references Release
-alter table if exists Release_Genre add constraint FK4vks82y2nynvveo0kftbgbrnr foreign key (genres_id) references Genre
-alter table if exists Release_Genre add constraint FKm9o9ge8knafrmtmu6k35u8sxd foreign key (Release_id) references Release
+alter table if exists Release_genres add constraint FK39mto9ftbem2sab25u6lald0a foreign key (Release_id) references Release
 alter table if exists Release_Identifier add constraint FKrnl2qlko71sq2raamr6tgh6tn foreign key (identifiers_id) references Identifier
 alter table if exists Release_Identifier add constraint FKbtl3xr934xbca7wtoa9r3cwru foreign key (Release_id) references Release
 alter table if exists Release_labels add constraint FKa7dyo3m3in0g3hb6gjlvruuga foreign key (labels_KEY) references Label
 alter table if exists Release_labels add constraint FKht4lrxrosuqi1qb0c1j6qijbq foreign key (Release_id) references Release
-alter table if exists Release_Style add constraint FKkfpgqf0qfpjub3px2h8w05rlf foreign key (styles_id) references Style
-alter table if exists Release_Style add constraint FKvwwi9puhw46ahpjpm6uwho6v foreign key (Release_id) references Release
+alter table if exists Release_styles add constraint FK8q3df1x2yipn183fyhmtnurr3 foreign key (Release_id) references Release
 alter table if exists Release_Track add constraint FKkp2mnt3q268vaqvufkh93eun2 foreign key (tracklist_release_id, tracklist_sequence_id) references Track
 alter table if exists Release_Track add constraint FKbdrgn76mq2leno9i4rtsnj3io foreign key (Release_id) references Release
 alter table if exists ReleaseCompany add constraint FKajay9cuemxly79edjubbob5mo foreign key (company_id) references Company

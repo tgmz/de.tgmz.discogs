@@ -23,16 +23,14 @@ public enum Table implements ITable {
 	, label_label_all
 	, Label
 	, Label_Label
-	, Master_Genre
-	, Master_Style
+	, Master_genres
+	, Master_styles
 	, artist_master_all
 	, Master_Artist
 	, Series
 	, Release
-	, Release_Genre
-	, Release_Style
-	, Genre
-	, Style
+	, Release_genres
+	, Release_styles
 	, label_release_all
 	, Release_labels
 	, artist_release_all
@@ -42,7 +40,6 @@ public enum Table implements ITable {
 	, ReleaseCompany
 	, format_gen
 	, Format
-	, FormatName
 	, Format_descriptions
 	, Release_Format
 	, identifier_gen

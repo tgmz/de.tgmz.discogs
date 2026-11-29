@@ -17,6 +17,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.MappedSuperclass;
@@ -32,10 +33,12 @@ public abstract class Discogs extends PrimaryEntity {
 	private Set<Artist> artists;
 	@Column(length = 512)
 	private String albumArtist;
-	@ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
-	private Set<Genre> genres;
-	@ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
-	private Set<Style> styles;
+	@ElementCollection(fetch = FetchType.LAZY)
+	@Column(length = 32)
+	private Set<String> genres;
+	@ElementCollection(fetch = FetchType.LAZY)
+	@Column(length = 32)
+	private Set<String> styles;
 
 	protected Discogs() {
 		artists = new HashSet<>();
@@ -73,7 +76,7 @@ public abstract class Discogs extends PrimaryEntity {
 	 * The genres e.g. &apos;Electronic&apos;
 	 * @return the genres
 	 */
-	public Collection<Genre> getGenres() {
+	public Collection<String> getGenres() {
 		return genres;
 	}
 
@@ -81,7 +84,7 @@ public abstract class Discogs extends PrimaryEntity {
 	 * The styles e.g. &apos;Synth-pop&apos;
 	 * @return the styles
 	 */
-	public Collection<Style> getStyles() {
+	public Collection<String> getStyles() {
 		return styles;
 	}
 

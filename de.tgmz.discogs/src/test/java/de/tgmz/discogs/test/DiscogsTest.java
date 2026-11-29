@@ -35,7 +35,6 @@ import de.tgmz.discogs.domain.Company;
 import de.tgmz.discogs.domain.DataQuality;
 import de.tgmz.discogs.domain.ExtraArtist;
 import de.tgmz.discogs.domain.Format;
-import de.tgmz.discogs.domain.Genre;
 import de.tgmz.discogs.domain.IdentType;
 import de.tgmz.discogs.domain.Identifier;
 import de.tgmz.discogs.domain.Label;
@@ -44,7 +43,6 @@ import de.tgmz.discogs.domain.Release;
 import de.tgmz.discogs.domain.ReleaseCompany;
 import de.tgmz.discogs.domain.ReleaseExtraArtist;
 import de.tgmz.discogs.domain.Series;
-import de.tgmz.discogs.domain.Style;
 import de.tgmz.discogs.domain.SubTrack;
 import de.tgmz.discogs.domain.Track;
 import de.tgmz.discogs.domain.id.ExtraArtistKey;
@@ -307,7 +305,7 @@ public abstract class DiscogsTest {
 		
 		Format format = formats.stream().findFirst().orElseThrow();
 		
-		assertEquals("CD", format.getName().getId());
+		assertEquals("CD", format.getName());
 		assertEquals(1, format.getQty().intValue());
 		assertTrue(format.getDescriptions().contains("Compilation"));
 		assertTrue(format.getDescriptions().contains("Remastered"));
@@ -371,16 +369,10 @@ public abstract class DiscogsTest {
 		// Ensure that ExtraArtists are equal iff the artists _ids_ and roles are equal
 		assertEquals(ea0, ea1);
 	}
-	@Test
-	public void testGenreStyle() {
-		assertTrue(em.createQuery("FROM Genre", Genre.class).getResultStream().anyMatch(x -> "Rock".equals(x.getId())));
-		
-		assertTrue(em.createQuery("FROM Style", Style.class).getResultStream().anyMatch(x -> "Synth-pop".equals(x.getId())));
-	}
 
 	@Test
 	public void testEqualsHashcode() {
-		for (Class<?> clz : List.of(Genre.class, Style.class, Company.class, EntityType.class, Series.class
+		for (Class<?> clz : List.of(Company.class, EntityType.class, Series.class
 				, ReleaseCompanyKey.class, ExtraArtistKey.class, ReleaseExtraArtistKey.class, TrackKey.class, SubTrackKey.class)) {
 			EqualsVerifier.forClass(clz)
 			.suppress(Warning.SURROGATE_KEY)
@@ -423,7 +415,7 @@ public abstract class DiscogsTest {
 		
 		Format f0 = r0.getFormats().stream().findFirst().orElseThrow();
 		
-		assertEquals("File", f0.getName().getId());
+		assertEquals("File", f0.getName());
 		assertEquals("Anti-release", f0.getText());
 		assertEquals(Float.POSITIVE_INFINITY, f0.getQty().floatValue(), 0f);
 		
@@ -438,14 +430,14 @@ public abstract class DiscogsTest {
 		
 		assertEquals(3, r1.getFormats().size());
 		
-		Format f1 = r1.getFormats().stream().filter(f -> "CD".equals(f.getName().getId())).findFirst().orElseThrow();
+		Format f1 = r1.getFormats().stream().filter(f -> "CD".equals(f.getName())).findFirst().orElseThrow();
 		assertEquals(41, f1.getQty().floatValue(), 0);
 		
 		Release r2 = em.find(Release.class, 2723);
 		
 		assertEquals("Out There And Back", r2.getTitle());
 		assertEquals(2, r2.getFormats().size());
-		assertTrue(r2.getFormats().stream().allMatch(f -> "CD".equals(f.getName().getId())
+		assertTrue(r2.getFormats().stream().allMatch(f -> "CD".equals(f.getName())
 														&& "".equals(f.getText())
 														&& 1f == f.getQty())); 
 		
@@ -485,8 +477,8 @@ public abstract class DiscogsTest {
 		assertEquals("Violator", m.getTitle());
 		assertEquals(DataQuality.CORRECT, m.getDataQuality());
 		assertEquals(1990, m.getPublished().intValue());
-		assertTrue(m.getGenres().stream().anyMatch(x -> x.getId().equals("Electronic")));
-		assertTrue(m.getStyles().stream().anyMatch(x -> x.getId().equals("Synth-pop")));
+		assertTrue(m.getGenres().stream().anyMatch("Electronic"::equals));
+		assertTrue(m.getStyles().stream().anyMatch("Synth-pop"::equals));
 	}
 	private void checkRelease(Release r, Master m, Label l) {
 		assertEquals(m, r.getMaster());
@@ -496,8 +488,8 @@ public abstract class DiscogsTest {
 		assertEquals(DataQuality.CORRECT, r.getDataQuality());
 		assertFalse(r.isMain());
 		assertEquals("World In My Eyes", r.getUnfilteredTracklist().getFirst().getTitle());
-		assertTrue(r.getGenres().stream().anyMatch(x -> "Electronic".equals(x.getId())));
-		assertTrue(r.getStyles().stream().anyMatch(x -> "Synth-pop".equals(x.getId())));
+		assertTrue(r.getGenres().stream().anyMatch("Electronic"::equals));
+		assertTrue(r.getStyles().stream().anyMatch("Synth-pop"::equals));
 
 		// Ensure that "Performer, Lead Vocals Dave Gahan" is split into 2 separate ExtraArtists
 		ReleaseExtraArtist pdg = getExtraArtist(r, 27158, "Performer");

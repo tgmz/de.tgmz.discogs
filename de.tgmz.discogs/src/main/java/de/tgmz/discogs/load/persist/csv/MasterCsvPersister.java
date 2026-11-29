@@ -12,9 +12,7 @@ package de.tgmz.discogs.load.persist.csv;
 import java.util.function.Predicate;
 
 import de.tgmz.discogs.domain.Artist;
-import de.tgmz.discogs.domain.Genre;
 import de.tgmz.discogs.domain.Master;
-import de.tgmz.discogs.domain.Style;
 
 public class MasterCsvPersister extends AbstractCsvPersister<Master> {
 	public MasterCsvPersister(Predicate<Master> filter, int threshold) {
@@ -22,7 +20,7 @@ public class MasterCsvPersister extends AbstractCsvPersister<Master> {
 			, threshold
 			, Table.Master
 			, Table.Master_Artist
-			, Table.Genre, Table.Style, Table.Master_Genre, Table.Master_Style
+			, Table.Master_genres, Table.Master_styles
 			, Table.artist_master_all.useCache(500_000));
 	}
 
@@ -52,17 +50,17 @@ public class MasterCsvPersister extends AbstractCsvPersister<Master> {
 			);
 		}
 		
-		for (Genre g : m.getGenres()) {
-			pm.get(Table.Master_Genre).printRecord(
+		for (String g : m.getGenres()) {
+			pm.get(Table.Master_genres).printRecord(
 				m.getId()
-				, g.getId()
+				, g
 			);
 		}
 
-		for (Style s : m.getStyles()) {
-			pm.get(Table.Master_Style).printRecord(
+		for (String s : m.getStyles()) {
+			pm.get(Table.Master_styles).printRecord(
 				m.getId()
-				, s.getId()
+				, s
 			);
 		}
 		

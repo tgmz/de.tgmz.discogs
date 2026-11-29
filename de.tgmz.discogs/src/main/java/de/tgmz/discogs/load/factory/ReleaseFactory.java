@@ -11,7 +11,6 @@ package de.tgmz.discogs.load.factory;
 
 import de.tgmz.discogs.domain.Artist;
 import de.tgmz.discogs.domain.ExtraArtist;
-import de.tgmz.discogs.domain.Format;
 import de.tgmz.discogs.domain.Label;
 import de.tgmz.discogs.domain.Master;
 import de.tgmz.discogs.domain.Release;
@@ -19,8 +18,8 @@ import de.tgmz.discogs.domain.ReleaseCompany;
 import de.tgmz.discogs.domain.ReleaseExtraArtist;
 import de.tgmz.discogs.domain.SubTrack;
 import de.tgmz.discogs.domain.Track;
-import de.tgmz.discogs.load.factory.collections.MapFactory;
 import de.tgmz.discogs.load.factory.collections.CollectionFactory;
+import de.tgmz.discogs.load.factory.collections.MapFactory;
 import jakarta.persistence.EntityManager;
 
 public class ReleaseFactory implements IFactory<Release> {
@@ -29,13 +28,11 @@ public class ReleaseFactory implements IFactory<Release> {
 	private CollectionFactory<ReleaseCompany> rcsf;		// ReleaseCompanySetFactory
 	private MapFactory<Label, String> lmf;			// LabelMapFactory
 	private CollectionFactory<ReleaseExtraArtist> reasf;	// ReleaseExtraArtistSetFactory
-	private CollectionFactory<Format> fsf;					// FormatSetFactory
 	
 	public ReleaseFactory() {
 		asf = new CollectionFactory<>(new ArtistFactory());
 		easf = new CollectionFactory<>(new ExtraArtistFactory());
 		rcsf = new CollectionFactory<>(new ReleaseCompanyFactory());
-		fsf = new CollectionFactory<>(new FormatFactory());
 		
 		lmf = new MapFactory<>(new BasicEntityFactory<>());
 		
@@ -65,8 +62,6 @@ public class ReleaseFactory implements IFactory<Release> {
 		}
 		
 		draft.setReleaseCompanies(rcsf.replaceAll(em, draft.getReleaseCompanies()));
-		
-		draft.setFormats(fsf.replaceAll(em, draft.getFormats()));
 		
 		return draft;
 	}
