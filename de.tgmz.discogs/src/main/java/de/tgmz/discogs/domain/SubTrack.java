@@ -44,7 +44,7 @@ public class SubTrack implements Serializable {
 	private static final long serialVersionUID = 5772183040087284559L;
 	@EmbeddedId
 	private SubTrackKey id;
-	@Column(length = 512)
+	@Column(length = 512, nullable = false)
 	private String title;
 	private String position;
 	@ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)

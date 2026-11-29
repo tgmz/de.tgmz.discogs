@@ -17,6 +17,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import de.tgmz.discogs.domain.id.ReleaseExtraArtistKey;
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -54,6 +55,7 @@ public class ReleaseExtraArtist implements IIdentifiable<ReleaseExtraArtistKey> 
 	private ExtraArtist extraArtist;
 	
 	@ElementCollection
+	@Column(nullable = false)
 	private Set<String> applicableTracks;
 	
 	public ReleaseExtraArtist() {

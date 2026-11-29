@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -38,6 +39,7 @@ import jakarta.persistence.Transient;
 		@Index(columnList = "albumArtist", name = "Release_albumArtist_idx"), 
 		@Index(columnList = "title", name = "Release_title_idx"), 
 	})
+@AttributeOverride(name = "data_quality", column = @Column(columnDefinition = "smallint", nullable = false))
 public class Release extends Discogs {
 	@Transient
 	private static final long serialVersionUID = -8124211768010344837L;

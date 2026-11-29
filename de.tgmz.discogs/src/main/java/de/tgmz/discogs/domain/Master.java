@@ -9,6 +9,8 @@
 **********************************************************************/
 package de.tgmz.discogs.domain;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
@@ -22,9 +24,11 @@ import jakarta.persistence.Transient;
 		@Index(columnList = "title", name = "Master_title_idx"), 
 		@Index(columnList = "albumArtist", name = "Master_albumArtist_idx"),
 	})
+@AttributeOverride(name = "data_quality", column = @Column(columnDefinition = "smallint", nullable = false))
 public class Master extends Discogs {
 	@Transient
 	private static final long serialVersionUID = -5230886354906404806L;
+	@Column(nullable = false)
 	private Integer published;
 
 	/**

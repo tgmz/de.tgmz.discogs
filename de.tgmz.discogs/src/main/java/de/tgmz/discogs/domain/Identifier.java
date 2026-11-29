@@ -20,10 +20,15 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 import jakarta.persistence.TableGenerator;
 import jakarta.persistence.Transient;
 
 @Entity
+@Table(indexes = {
+	@Index(columnList = "_type", name = "Format_type_idx"),
+})
 public class Identifier implements Serializable { 
 	@Transient
 	private static final long serialVersionUID = 46435372147406742L;
@@ -33,7 +38,7 @@ public class Identifier implements Serializable {
 	@TableGenerator(name = "identifier_gen", allocationSize = 1, initialValue = 1)
 	private int id;
 	@Enumerated(EnumType.ORDINAL)
-	@Column(name = "_type", columnDefinition = "smallint")
+	@Column(name = "_type", columnDefinition = "smallint", nullable = false)
 	private IdentType type;
 	@Column(name = "_description")
 	private String description;

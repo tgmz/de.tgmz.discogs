@@ -9,6 +9,7 @@
 **********************************************************************/
 package de.tgmz.discogs.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
@@ -24,6 +25,7 @@ import jakarta.persistence.Transient;
 public class Company extends AtomicEntity<Integer> {
 	@Transient
 	private static final long serialVersionUID = -2527932623058215441L;
+	@Column(nullable = false)
 	private String name;
 
 	public Company() {

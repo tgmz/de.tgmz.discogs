@@ -28,10 +28,11 @@ import jakarta.persistence.MappedSuperclass;
 @MappedSuperclass
 public abstract class Discogs extends PrimaryEntity {
 	private static final long serialVersionUID = -8920772069254927533L;
+	@Column(nullable = false)
 	private String title;
 	@ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
 	private Set<Artist> artists;
-	@Column(length = 512)
+	@Column(length = 512, nullable = false)
 	private String albumArtist;
 	@ElementCollection(fetch = FetchType.LAZY)
 	@Column(length = 32)

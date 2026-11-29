@@ -25,6 +25,7 @@ import jakarta.persistence.Transient;
 public class Series extends AtomicEntity<Integer> {
 	@Transient
 	private static final long serialVersionUID = -9147451633557425171L;
+	@Column(nullable = false)
 	private String name;
 	@Column(length = 64)
 	private String catno;

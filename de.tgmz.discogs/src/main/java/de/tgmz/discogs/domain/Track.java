@@ -48,6 +48,7 @@ public class Track implements Serializable {
 
 	@EmbeddedId
 	private TrackKey id;
+	@Column(nullable = false)
 	private short trackNumber;
 	@Column(length = 512)
 	private String title;
