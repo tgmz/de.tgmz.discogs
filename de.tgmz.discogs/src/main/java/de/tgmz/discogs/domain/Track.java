@@ -52,6 +52,7 @@ public class Track implements Serializable {
 	private short trackNumber;
 	@Column(length = 512)
 	private String title;
+	@Column(name = "_position")
 	private String position;
 	@Column(length = 128)
 	private String duration;

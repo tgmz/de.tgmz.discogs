@@ -28,20 +28,15 @@ import jakarta.persistence.Transient;
 public class Master extends Discogs {
 	@Transient
 	private static final long serialVersionUID = -5230886354906404806L;
-	@Column(nullable = false)
-	private Integer published;
+	@Column(name = "_year", nullable = false)
+	private Integer year;
 
-	/**
-	 * The year the master was published. Obtained from discogs &lt;year&gt; tag. Renamed from year because
-	 * year is a reseved word in most databases.
-	 * @return the year
-	 */
-	public Integer getPublished() {
-		return published;
+	public Integer getYear() {
+		return year;
 	}
 
-	public void setPublished(Integer published) {
-		this.published = published;
+	public void setYear(Integer published) {
+		this.year = published;
 	}
 
 	@Override

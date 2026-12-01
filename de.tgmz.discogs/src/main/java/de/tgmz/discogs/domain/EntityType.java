@@ -21,7 +21,7 @@ public class EntityType extends AtomicEntity<Short> {
 	@Transient
 	private static final long serialVersionUID = -4122244830701398362L;
 
-	@Column(length = 32)
+	@Column(name = "_name", length = 32)
 	private String name;
 	
 	public String getName() {

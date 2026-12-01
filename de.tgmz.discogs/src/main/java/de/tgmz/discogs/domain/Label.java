@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Index;
@@ -27,11 +28,12 @@ import jakarta.persistence.Transient;
  */
 @Entity
 @Table(indexes = {
-	@Index(columnList = "name", name = "Label_name_idx"),
+	@Index(columnList = "_name", name = "Label_name_idx"),
 })
 public class Label extends PrimaryEntity {
 	@Transient
 	private static final long serialVersionUID = 1827497522531949133L;
+	@Column(name = "_name")
 	private String name;
 	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
 	private Label parentLabel;

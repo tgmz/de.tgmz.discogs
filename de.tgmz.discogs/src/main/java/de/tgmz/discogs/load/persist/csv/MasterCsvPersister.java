@@ -31,9 +31,9 @@ public class MasterCsvPersister extends AbstractCsvPersister<Master> {
 		}
 		
 		pm.get(Table.Master).printRecord(
-			m.getDataQuality().ordinal()
+			m.getYear()
+			, m.getDataQuality().ordinal()
 			, m.getId()
-			, m.getPublished()
 			, m.getAlbumArtist()
 			, m.getTitle()
 		);

@@ -476,7 +476,7 @@ public abstract class DiscogsTest {
 	private void checkMaster(Master m) {
 		assertEquals("Violator", m.getTitle());
 		assertEquals(DataQuality.CORRECT, m.getDataQuality());
-		assertEquals(1990, m.getPublished().intValue());
+		assertEquals(1990, m.getYear().intValue());
 		assertTrue(m.getGenres().stream().anyMatch("Electronic"::equals));
 		assertTrue(m.getStyles().stream().anyMatch("Synth-pop"::equals));
 	}

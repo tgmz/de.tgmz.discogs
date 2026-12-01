@@ -20,12 +20,12 @@ import jakarta.persistence.Transient;
  */
 @Entity
 @Table(indexes = {
-	@Index(columnList = "name", name = "Company_name_idx"),
+	@Index(columnList = "_name", name = "Company_name_idx"),
 })
 public class Company extends AtomicEntity<Integer> {
 	@Transient
 	private static final long serialVersionUID = -2527932623058215441L;
-	@Column(nullable = false)
+	@Column(name = "_name", nullable = false)
 	private String name;
 
 	public Company() {

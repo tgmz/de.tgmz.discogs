@@ -46,6 +46,7 @@ public class SubTrack implements Serializable {
 	private SubTrackKey id;
 	@Column(length = 512, nullable = false)
 	private String title;
+	@Column(name = "_position")
 	private String position;
 	@ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
 	@JoinTable(name = "SubTrack_ExtraArtist", indexes = {

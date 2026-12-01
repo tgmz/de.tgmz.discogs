@@ -17,6 +17,7 @@ import java.util.TreeSet;
 import org.apache.commons.lang3.StringUtils;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -32,13 +33,14 @@ import jakarta.persistence.Transient;
  */
 @Entity
 @Table(indexes = {
-	@Index(columnList = "name", name = "Artist_name_idx"),
+	@Index(columnList = "_name", name = "Artist_name_idx"),
 })
 @NamedQuery(name = "Artist.byName"
 , query = "FROM Artist a WHERE a.name = ?1") 
 public class Artist extends PrimaryEntity {
 	@Transient
 	private static final long serialVersionUID = -5230886354906404806L;
+	@Column(name = "_name")
 	private String name;
 	private String realname;
 	@ElementCollection

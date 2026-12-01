@@ -87,7 +87,7 @@ public class MasterContentHandler extends DiscogsContentHandler<Master> {
 			
 			break;
 		case "[masters, master, year]":
-			master.setPublished(Integer.parseInt(getChars()));
+			master.setYear(Integer.parseInt(getChars()));
 			
 			break;
 		case "[masters, master, data_quality]":
