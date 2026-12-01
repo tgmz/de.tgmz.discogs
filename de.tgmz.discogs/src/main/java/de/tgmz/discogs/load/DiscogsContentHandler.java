@@ -15,7 +15,6 @@ import java.io.InputStream;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -50,12 +49,9 @@ public class DiscogsContentHandler<T extends PrimaryEntity> extends DefaultHandl
 	protected String path;
 	protected int id;
 	protected IPersister<T> persister;
-	protected Predicate<T> filter;
 	private long start;
 
-	public DiscogsContentHandler(Predicate<T> filter) {
-		this.filter = filter;
-		
+	public DiscogsContentHandler() {
 		try {
 			SAXParserFactory spf = SAXParserFactory.newInstance();
 			spf.setNamespaceAware(false);

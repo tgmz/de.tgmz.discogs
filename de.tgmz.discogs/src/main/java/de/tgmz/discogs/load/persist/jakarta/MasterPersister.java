@@ -9,13 +9,11 @@
 **********************************************************************/
 package de.tgmz.discogs.load.persist.jakarta;
 
-import java.util.function.Predicate;
-
 import de.tgmz.discogs.domain.Master;
 import de.tgmz.discogs.load.factory.MasterFactory;
 
 public class MasterPersister extends AbstractJakartaPersistable<Master> {
-	public MasterPersister(Predicate<Master> filter, int threshold) {
-		super(filter, new MasterFactory(), threshold);
+	public MasterPersister(int threshold) {
+		super(new MasterFactory(), threshold);
 	}
 }

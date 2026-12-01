@@ -11,7 +11,6 @@ package de.tgmz.discogs.load.persist.jakarta;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.function.Predicate;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,27 +28,19 @@ public abstract class AbstractJakartaPersistable<T> implements IPersister<T> {
 	static final Logger LOG = LoggerFactory.getLogger(AbstractJakartaPersistable.class);
 	
 	private IFactory<T> factory;
-	private Predicate<T> filter;
 	private int threshold;
 	
 	private List<T> cache = new LinkedList<>();
 	
-	protected AbstractJakartaPersistable(Predicate<T> filter, IFactory<T> factory, int threshold) {
+	protected AbstractJakartaPersistable(IFactory<T> factory, int threshold) {
 		super();
-		this.filter = filter;
 		this.factory = factory;
 		this.threshold = threshold;
 	}
 	
 	@Override
 	public int save(T o) {
-		if (filter.test(o)) {
-			LOG.debug("Cache {}", o);
-			
-			cache.add(o);
-		} else {
-			LOG.debug("Ignore {}", o);
-		}
+		cache.add(o);
 		
 		if (cache.size() == threshold) {
 			flush();
@@ -107,9 +98,5 @@ public abstract class AbstractJakartaPersistable<T> implements IPersister<T> {
 
 	public IFactory<T> getFactory() {
 		return factory;
-	}
-
-	public Predicate<T> getFilter() {
-		return filter;
 	}
 }

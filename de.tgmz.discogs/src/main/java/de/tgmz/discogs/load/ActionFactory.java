@@ -68,13 +68,9 @@ public final class ActionFactory {
 	}
 
 	public List<DatabaseAction> create(Action a) {
-		switch (a) {
-		case LOAD, LOAD_NO_PK, RECONCILE:
-			return create(a, Mode.PARALLEL);
-		case DROP, CONSTRAINT, INDEX, PRIMARY_KEY:
-		default:
-			return create(a, Mode.SEQUENTIAL);
-		}
+		LOG.info("No mode provided. Processing {} sequentially", a);
+		
+		return create(a, Mode.SEQUENTIAL);
 	}
 	
 	public List<DatabaseAction> create(Action a, Mode m) {
@@ -164,11 +160,13 @@ public final class ActionFactory {
 				stmts.add(getCreate(t, noPk));
 				stmts.add("COMMIT");	// Keep the table even if LOAD fails. Usefull if we want to load only a portion of the database
 				stmts.add(String.format("COPY %s FROM '%s' (FORMAT csv, HEADER)", t, String.format("%s/%s.csv", root, t)));
+				stmts.add("COMMIT");
 			} else {
 				File csv = new File(String.format("%s/%s.csv", root, t));
 				
 				if (csv.exists()) {
 					stmts.add(String.format("%s AS SELECT %s FROM CSVREAD('%s')", getCreate(t, noPk), getColumnList(t), csv.toString()));
+					stmts.add("COMMIT");
 				} else {
 					stmts.add(getCreate(t, noPk));
 				}

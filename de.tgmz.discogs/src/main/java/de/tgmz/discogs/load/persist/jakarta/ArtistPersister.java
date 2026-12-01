@@ -9,13 +9,11 @@
 **********************************************************************/
 package de.tgmz.discogs.load.persist.jakarta;
 
-import java.util.function.Predicate;
-
 import de.tgmz.discogs.domain.Artist;
 import de.tgmz.discogs.load.factory.ArtistFactory;
 
 public class ArtistPersister extends AbstractJakartaPersistable<Artist> {
-	public ArtistPersister(Predicate<Artist> filter, int threshold) {
-		super(filter, new ArtistFactory(), threshold);
+	public ArtistPersister(int threshold) {
+		super(new ArtistFactory(), threshold);
 	}
 }

@@ -29,6 +29,7 @@ public class DatabaseAction extends RecursiveAction {
 	private static final long serialVersionUID = -3804048897401974703L;
 	private static final Logger LOG = LoggerFactory.getLogger(DatabaseAction.class);
 	private transient ITable table;
+	private transient String tableLog;
 	private List<String> sqls;
 	private List<RecursiveAction> predecessors;
 
@@ -37,6 +38,8 @@ public class DatabaseAction extends RecursiveAction {
 		
 		this.table = table;
 		this.sqls = sqls;
+		
+		tableLog = table != null ? table.toString() : "<unspecified>"; 
 		
 		predecessors = new LinkedList<>();
 	}
@@ -48,32 +51,33 @@ public class DatabaseAction extends RecursiveAction {
 	public void compute() {
 		await();
 		
+		long start = System.currentTimeMillis();
+		int affected = 0;
+		
 		try (Connection conn = DriverManager
 				.getConnection(System.getProperty("jakarta.persistence.jdbc.url")
 						, System.getProperty("jakarta.persistence.jdbc.user")
 						, System.getProperty("jakarta.persistence.jdbc.password"));
 				Statement stmt = conn.createStatement()) {
-			long start = System.currentTimeMillis();
-			
+			LOG.info("Processing {}", tableLog);
+
 			for (String sql : sqls) {
-				LOG.info("{}: Execute {}", table, sql);
+				LOG.info("+-> {}", sql);
 
 				stmt.addBatch(sql);
 			}
-
-			int affected = IntStream.of(stmt.executeBatch()).sum();
 			
-			if (LOG.isInfoEnabled()) {
-				String duration = LogUtil.formatDuration(start);
-				
-				if (affected > 0) {
-					LOG.info("{}: {} rows were affected in {}", table, String.format("%,d", affected), duration);
-				} else {
-					LOG.info("Done {} ({})", table, duration);
-				}
-			}
+			affected = IntStream.of(stmt.executeBatch()).sum();
+			
 		} catch (SQLException e) {
-			LOG.error("{}: Execution failed: {}", table, e.getMessage());
+			LOG.error("{}: Execution failed: {}", tableLog, e.getMessage());
+		}
+		
+		if (LOG.isInfoEnabled()) {
+			LOG.info("{} processed{} in {}"
+					, tableLog
+					, affected > 0 ? String.format(" (%,d rows affected)", affected) : ""
+					, LogUtil.formatDuration(start));
 		}
 	}
 	
@@ -81,7 +85,7 @@ public class DatabaseAction extends RecursiveAction {
 		// Wait for predecessors to finish
 		try {
 			for (RecursiveAction ra : predecessors) {
-				LOG.debug("{}: Await {} ({})", table, ra, ra.state());
+				LOG.debug("{}: Await {} ({})", tableLog, ra, ra.state());
 			
 				ra.get();
 			}

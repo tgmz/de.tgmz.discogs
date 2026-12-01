@@ -9,15 +9,12 @@
 **********************************************************************/
 package de.tgmz.discogs.load.persist.csv;
 
-import java.util.function.Predicate;
-
 import de.tgmz.discogs.domain.Artist;
 import de.tgmz.discogs.domain.Master;
 
 public class MasterCsvPersister extends AbstractCsvPersister<Master> {
-	public MasterCsvPersister(Predicate<Master> filter, int threshold) {
-		super(filter
-			, threshold
+	public MasterCsvPersister(int threshold) {
+		super(threshold
 			, Table.Master
 			, Table.Master_Artist
 			, Table.Master_genres, Table.Master_styles
@@ -26,10 +23,6 @@ public class MasterCsvPersister extends AbstractCsvPersister<Master> {
 
 	@Override
 	public int save(Master m) {
-		if (!getFilter().test(m)) {
-			return 0;
-		}
-		
 		pm.get(Table.Master).printRecord(
 			m.getYear()
 			, m.getDataQuality().ordinal()

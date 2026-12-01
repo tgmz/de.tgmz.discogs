@@ -10,7 +10,6 @@
 package de.tgmz.discogs.load.persist.csv;
 
 import java.util.Map.Entry;
-import java.util.function.Predicate;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,9 +31,8 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 	private int fid = 1;
 	private int iid = 1;
 
-	public ReleaseCsvPersister(Predicate<Release> filter, int threshold) {
-		super(filter
-				, threshold
+	public ReleaseCsvPersister(int threshold) {
+		super(threshold
 				, Table.Release, Table.Track, Table.SubTrack
 				, Table.Release_Track, Table.Track_SubTrack, Table.Release_genres, Table.Release_styles, Table.Release_Artist
 				, Table.Series.useCache(120_000)
@@ -51,13 +49,6 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 
 	@Override
 	public int save(Release r) {
-		if (!getFilter().test(r)) {
-			fid += r.getFormats().size();
-			iid += r.getIdentifiers().size();
-			
-			return 0;
-		}
-		
 		Series ser = r.getSeries();
 		
 		if (ser != null) {

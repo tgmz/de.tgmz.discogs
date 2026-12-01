@@ -11,7 +11,6 @@ package de.tgmz.discogs.load.persist;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Predicate;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,7 +41,7 @@ public final class PersisterFactoryImpl implements IPersisterFactory {
 	
 	@Override
 	@SuppressWarnings("unchecked")
-	public <T extends PrimaryEntity> IPersister<T> create(Class<T> entityClass, Predicate<T> filter, int threshold) throws PersisterException {
+	public <T extends PrimaryEntity> IPersister<T> create(Class<T> entityClass, int threshold) throws PersisterException {
 		Class<?> persitableClass = PERSISTERS.get(entityClass);
 
 		if (persitableClass == null) {
@@ -50,7 +49,7 @@ public final class PersisterFactoryImpl implements IPersisterFactory {
 		}
 		
 		try {
-			return (IPersister<T>) persitableClass.getDeclaredConstructor(Predicate.class, int.class).newInstance(filter, threshold);
+			return (IPersister<T>) persitableClass.getDeclaredConstructor(int.class).newInstance(threshold);
 		} catch (ReflectiveOperationException e) {
 			throw new PersisterException(String.format("Cannot create persistable for %s", entityClass), e);
 		}

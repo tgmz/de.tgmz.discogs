@@ -9,13 +9,11 @@
 **********************************************************************/
 package de.tgmz.discogs.load.persist.jakarta;
 
-import java.util.function.Predicate;
-
 import de.tgmz.discogs.domain.Release;
 import de.tgmz.discogs.load.factory.ReleaseFactory;
 
 public class ReleasePersister extends AbstractJakartaPersistable<Release> {
-	public ReleasePersister(Predicate<Release> filter, int threshold) {
-		super(filter, new ReleaseFactory(), threshold);
+	public ReleasePersister(int threshold) {
+		super(new ReleaseFactory(), threshold);
 	}
 }

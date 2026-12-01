@@ -67,21 +67,12 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 	private Release r;
 	private Format format;
 
-	public ReleaseContentHandler() {
-		this (x -> true);
-	}
-	
-	public ReleaseContentHandler(Predicate<Release> filter) {
-		super(filter);
-		
-	}
-	
 	@Override
 	public void startDocument() throws SAXException {
 		super.startDocument();
 
 		try {
-			persister = PersisterFactoryImpl.getInstance().create(Release.class, filter, getSaveThreshold());
+			persister = PersisterFactoryImpl.getInstance().create(Release.class, getSaveThreshold());
 		} catch (PersisterException e) {
 			LOG.error("Cannot get a persister", e);
 			

@@ -9,14 +9,11 @@
 **********************************************************************/
 package de.tgmz.discogs.load.persist.csv;
 
-import java.util.function.Predicate;
-
 import de.tgmz.discogs.domain.Label;
 
 public class LabelCsvPersister extends AbstractCsvPersister<Label> {
-	public LabelCsvPersister(Predicate<Label> filter, int threshold) {
-		super(filter
-			, threshold
+	public LabelCsvPersister(int threshold) {
+		super(threshold
 			, Table.Label
 			, Table.Label_Label
 			, Table.label_label_all.useCache(300_000));
@@ -24,10 +21,6 @@ public class LabelCsvPersister extends AbstractCsvPersister<Label> {
 	
 	@Override
 	public int save(Label l) {
-		if (!getFilter().test(l)) {
-			return 0;
-		}
-		
 		Label pl = l.getParentLabel();
 		
 		Integer pls = pl != null ? pl.getId() : null;  

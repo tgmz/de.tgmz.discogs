@@ -11,7 +11,6 @@ package de.tgmz.discogs.load;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,20 +31,12 @@ public class MasterContentHandler extends DiscogsContentHandler<Master> {
 	private List<String> artistNames;
 	private List<String> joins;
 
-	public MasterContentHandler() {
-		this (x -> true);
-	}
-	
-	public MasterContentHandler(Predicate<Master> filter) {
-		super(filter);
-	}
-
 	@Override
 	public void startDocument() throws SAXException {
 		super.startDocument();
 
 		try {
-			persister = PersisterFactoryImpl.getInstance().create(Master.class, filter, getSaveThreshold());
+			persister = PersisterFactoryImpl.getInstance().create(Master.class, getSaveThreshold());
 		} catch (PersisterException e) {
 			LOG.error("Cannot get a persister", e);
 			

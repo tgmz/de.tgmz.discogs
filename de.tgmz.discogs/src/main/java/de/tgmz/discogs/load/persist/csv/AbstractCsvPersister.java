@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.function.Predicate;
 
 import org.apache.commons.lang3.Strings;
 import org.slf4j.Logger;
@@ -28,11 +27,8 @@ import net.sf.jsqlparser.statement.create.table.CreateTable;
 public abstract class AbstractCsvPersister<T> implements IPersister<T> {
 	private static final Logger LOG = LoggerFactory.getLogger(AbstractCsvPersister.class);
 	protected Map<Table, DiscogsCsvPrinter> pm;
-	private Predicate<T> filter;
 
-	protected AbstractCsvPersister(Predicate<T> filter, int threshold, Table... tables) {
-		this.filter = filter;
-		
+	protected AbstractCsvPersister(int threshold, Table... tables) {
 		pm = new TreeMap<>();
 		
 		for (Table table : tables) {
@@ -73,9 +69,5 @@ public abstract class AbstractCsvPersister<T> implements IPersister<T> {
 		}
 		
 		return 0;
-	}
-
-	protected Predicate<T> getFilter() {
-		return filter;
 	}
 }
