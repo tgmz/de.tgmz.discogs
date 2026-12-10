@@ -68,7 +68,9 @@ public final class ActionFactory {
 	}
 
 	public List<DatabaseAction> create(Action a) {
-		LOG.info("No mode provided. Processing {} sequentially", a);
+		if (tables != null && tables.length > 1) {
+			LOG.info("No mode provided. Processing {} sequentially", a);
+		}
 		
 		return create(a, Mode.SEQUENTIAL);
 	}

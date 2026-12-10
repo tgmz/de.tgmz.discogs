@@ -27,7 +27,7 @@ import jakarta.persistence.Transient;
 
 @Entity
 @Table(indexes = {
-	@Index(columnList = "_type", name = "Format_type_idx"),
+	@Index(columnList = "_type", name = "Identifier_type_idx"),
 })
 public class Identifier implements Serializable { 
 	@Transient

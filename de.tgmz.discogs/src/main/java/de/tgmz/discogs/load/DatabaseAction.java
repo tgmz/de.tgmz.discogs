@@ -39,7 +39,7 @@ public class DatabaseAction extends RecursiveAction {
 		this.table = table;
 		this.sqls = sqls;
 		
-		tableLog = table != null ? table.toString() : "<unspecified>"; 
+		tableLog = table != null ? table.toString() : "unspecified"; 
 		
 		predecessors = new LinkedList<>();
 	}
@@ -59,7 +59,7 @@ public class DatabaseAction extends RecursiveAction {
 						, System.getProperty("jakarta.persistence.jdbc.user")
 						, System.getProperty("jakarta.persistence.jdbc.password"));
 				Statement stmt = conn.createStatement()) {
-			LOG.info("Processing {}", tableLog);
+			LOG.info("Processing <{}>", tableLog);
 
 			for (String sql : sqls) {
 				LOG.info("+-> {}", sql);
@@ -74,7 +74,7 @@ public class DatabaseAction extends RecursiveAction {
 		}
 		
 		if (LOG.isInfoEnabled()) {
-			LOG.info("{} processed{} in {}"
+			LOG.info("<{}> processed{} in {}"
 					, tableLog
 					, affected > 0 ? String.format(" (%,d rows affected)", affected) : ""
 					, LogUtil.formatDuration(start));
