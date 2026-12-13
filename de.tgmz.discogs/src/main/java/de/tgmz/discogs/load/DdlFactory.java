@@ -37,7 +37,7 @@ public final class DdlFactory {
 	private DdlFactory() {
 		Set<String> ddl0 = new TreeSet<>();	// Avoid duplicates lines in case a DDL is multiple times in classpath
 		
-		try (ScanResult scanResult = new ClassGraph().scan()) {
+		try (ScanResult scanResult = new ClassGraph().enableClasspath().scan()) {
 			for (URI uri : scanResult.getResourcesWithExtension("ddl").getURIs()) {
 				LOG.info("Loaded DDL from {}", uri);
 				

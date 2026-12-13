@@ -40,6 +40,8 @@ public final class ActionFactory {
 	
 	private static final ActionFactory INSTANCE = new ActionFactory();
 	
+	private static final String COMMIT = "COMMIT";
+	
 	private Properties prop;
 	private ITable[] tables;
 	private String root;
@@ -160,15 +162,15 @@ public final class ActionFactory {
 					.toLowerCase(Locale.getDefault())
 					.startsWith("jdbc:postgresql")) {
 				stmts.add(getCreate(t, noPk));
-				stmts.add("COMMIT");	// Keep the table even if LOAD fails. Usefull if we want to load only a portion of the database
+				stmts.add(COMMIT);	// Keep the table even if LOAD fails. Usefull if we want to load only a portion of the database
 				stmts.add(String.format("COPY %s FROM '%s' (FORMAT csv, HEADER)", t, String.format("%s/%s.csv", root, t)));
-				stmts.add("COMMIT");
+				stmts.add(COMMIT);
 			} else {
 				File csv = new File(String.format("%s/%s.csv", root, t));
 				
 				if (csv.exists()) {
 					stmts.add(String.format("%s AS SELECT %s FROM CSVREAD('%s')", getCreate(t, noPk), getColumnList(t), csv.toString()));
-					stmts.add("COMMIT");
+					stmts.add(COMMIT);
 				} else {
 					stmts.add(getCreate(t, noPk));
 				}
