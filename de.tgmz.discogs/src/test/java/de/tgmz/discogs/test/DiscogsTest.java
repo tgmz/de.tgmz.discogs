@@ -438,7 +438,7 @@ public abstract class DiscogsTest {
 		assertEquals("Out There And Back", r2.getTitle());
 		assertEquals(2, r2.getFormats().size());
 		assertTrue(r2.getFormats().stream().allMatch(f -> "CD".equals(f.getName())
-														&& "".equals(f.getText())
+														&& f.getText() == null
 														&& 1f == f.getQty())); 
 		
 		Release r3 = em.find(Release.class, 16267698);

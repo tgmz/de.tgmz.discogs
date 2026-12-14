@@ -139,14 +139,14 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			
 			break;
 		case "[releases, release, labels, label]":
-			String id = attributes.getValue("id");
+			String id = StringUtils.strip(attributes.getValue("id"));
 			
 			if (id != null) {
 				Label l = new Label(); 
 				l.setId(Integer.parseInt(attributes.getValue("id")));
-				l.setName(attributes.getValue("name"));
+				l.setName(StringUtils.strip(attributes.getValue("name")));
 			
-				String catno = attributes.getValue("catno");
+				String catno = StringUtils.strip(attributes.getValue("catno"));
 			
 				r.getLabels().put(l, catno);
 			}
@@ -159,15 +159,15 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			
 			break;
 		case "[releases, release, formats, format]":
-			format = new Format(attributes.getValue("name")
+			format = new Format(StringUtils.strip(attributes.getValue("name"))
 					, Float.parseFloat(attributes.getValue("qty"))
-					, attributes.getValue("text"));
+					, StringUtils.stripToNull(attributes.getValue("text")));
 			
 			break;
 		case "[releases, release, identifiers, identifier]":
 			Identifier i = new Identifier(IdentType.byName(attributes.getValue("type"))
-						, attributes.getValue("description")
-						, attributes.getValue("value"));
+						, StringUtils.stripToNull(attributes.getValue("description"))
+						, StringUtils.stripToNull(attributes.getValue("value")));
 			
 			r.getIdentifiers().add(i);
 			
@@ -176,7 +176,9 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			String s = attributes.getValue("id");
 			
 			if (StringUtils.isNotEmpty(s)) {
-				r.setSeries(new Series(Integer.parseInt(s), attributes.getValue("catno"), attributes.getValue("name")));
+				r.setSeries(new Series(Integer.parseInt(s)
+						, StringUtils.stripToNull(attributes.getValue("catno"))
+						, StringUtils.strip(attributes.getValue("name"))));
 			}
 			
 			break;
