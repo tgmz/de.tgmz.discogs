@@ -176,9 +176,10 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			String s = attributes.getValue("id");
 			
 			if (StringUtils.isNotEmpty(s)) {
-				r.setSeries(new Series(Integer.parseInt(s)
-						, StringUtils.stripToNull(attributes.getValue("catno"))
-						, StringUtils.strip(attributes.getValue("name"))));
+				Series series = new Series(Integer.parseInt(s), StringUtils.strip(attributes.getValue("name")));
+				String catno = StringUtils.stripToNull(attributes.getValue("catno"));
+				
+				r.getSerieses().put(series, catno);
 			}
 			
 			break;

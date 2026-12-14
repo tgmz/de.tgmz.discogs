@@ -35,7 +35,7 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 		super(threshold
 				, Table.Release, Table.Track, Table.SubTrack
 				, Table.Release_Track, Table.Track_SubTrack, Table.Release_genres, Table.Release_styles, Table.Release_Artist
-				, Table.Series.useCache(120_000)
+				, Table.Release_serieses, Table.Series.useCache(120_000)
 				, Table.Track_Artist, Table.ReleaseExtraArtist, Table.ReleaseExtraArtist_applicableTracks
 				, Table.Track_ExtraArtist, Table.SubTrack_ExtraArtist, Table.ExtraArtist
 				, Table.Company.useCache(1_300_000), Table.EntityType.useCache(100)
@@ -49,13 +49,16 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 
 	@Override
 	public int save(Release r) {
-		Series ser = r.getSeries();
-		
-		if (ser != null) {
+		for (Entry<Series, String> ess : r.getSerieses().entrySet()) {
+			pm.get(Table.Release_serieses).printRecord(
+				r.getId()
+				, ess.getKey().getId()
+				, ess.getValue()
+			);
+			
 			pm.get(Table.Series).printRecordUsingCache(
-				ser.getId()
-				, ser.getCatno()
-				, ser.getName()
+				ess.getKey().getId()
+				, ess.getKey().getName()
 			);
 		}
 		
@@ -64,7 +67,6 @@ public class ReleaseCsvPersister extends AbstractCsvPersister<Release> {
 			, r.getDataQuality().ordinal()
 			, r.getId()
 			, r.getMaster() !=  null && r.getMaster().getId() > 0 ? r.getMaster().getId() : null
-			, ser != null && ser.getId() > 0 ? ser.getId() : null
 			, r.getReleased()
 			, r.getCountry()
 			, r.getAlbumArtist()

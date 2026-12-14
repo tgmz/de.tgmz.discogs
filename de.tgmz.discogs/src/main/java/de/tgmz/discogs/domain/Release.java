@@ -64,8 +64,9 @@ public class Release extends Discogs {
 	private List<Format> formats;
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	private List<Identifier> identifiers;
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
-	private Series series;
+	@ElementCollection(fetch = FetchType.LAZY)
+	@Column(name = "catno")
+	private Map<Series, String> serieses;
 
 	public Release() {
 		super();
@@ -73,6 +74,7 @@ public class Release extends Discogs {
 		tracklist = new LinkedList<>();
 		releaseExtraArtists = new HashSet<>();
 		labels = new HashMap<>();
+		serieses = new HashMap<>();
 		releaseCompanies = new HashSet<>();
 		formats = new LinkedList<>();
 		identifiers = new LinkedList<>();
@@ -122,8 +124,8 @@ public class Release extends Discogs {
 		return releaseCompanies;
 	}
 
-	public Series getSeries() {
-		return series;
+	public Map<Series, String> getSerieses() {
+		return serieses;
 	}
 
 	public void setMain(boolean newMain) {
@@ -157,8 +159,8 @@ public class Release extends Discogs {
 		this.releaseExtraArtists = new HashSet<>(releaseExtraArtists);
 	}
 	
-	public void setSeries(Series series) {
-		this.series = series;
+	public void setSerieses(Map<Series, String> serieses) {
+		this.serieses = serieses;
 	}
 
 	public void setReleaseCompanies(Collection<ReleaseCompany> releaseCompanies) {

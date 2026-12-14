@@ -27,17 +27,14 @@ public class Series extends AtomicEntity<Integer> {
 	private static final long serialVersionUID = -9147451633557425171L;
 	@Column(name = "_name", nullable = false)
 	private String name;
-	@Column(length = 64)
-	private String catno;
 
 	public Series() {
 		super();
 	}
 	
-	public Series(int id, String catno, String name) {
+	public Series(int id, String name) {
 		super(id);
 
-		this.catno = catno;
 		this.name = name;
 	}
 
@@ -49,12 +46,8 @@ public class Series extends AtomicEntity<Integer> {
 		return name;
 	}
 
-	public String getCatno() {
-		return catno;
-	}
-
 	@Override
 	public String toString() {
-		return "Series [id=" + String.format("%,d", getId()) + ", catno=" + catno + ", name=" + name + "]";
+		return "Series [id=" + String.format("%,d", getId()) + ", name=" + name + "]";
 	}
 }

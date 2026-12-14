@@ -386,13 +386,23 @@ public abstract class DiscogsTest {
 	}
 	@Test
 	public void testSeries() {
-		Release r = em.find(Release.class, 20279608L);
+		Release r0 = em.find(Release.class, 20279608);
 		
-		Series s = r.getSeries();
+		Series s0 = em.find(Series.class, 117965);
 		
-		assertEquals(117965, (int) s.getId());
-		assertEquals("World Network", s.getName());
-		assertEquals("16", s.getCatno());
+		assertEquals("World Network", s0.getName());
+		assertEquals("16", r0.getSerieses().get(s0));
+		
+		Release r1 = em.find(Release.class, 1297);
+		
+		Series s1 = em.find(Series.class, 509233);
+		Series s2 = em.find(Series.class, 1547952);
+		
+		assertEquals("Serious Beats (2)", s1.getName());
+		assertEquals("Serious Beats 25", s2.getName());
+		
+		assertEquals("25", r1.getSerieses().get(s1));
+		assertEquals("000000009", r1.getSerieses().get(s2));
 	}
 
 	@Test

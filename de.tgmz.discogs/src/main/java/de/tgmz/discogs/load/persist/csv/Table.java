@@ -34,6 +34,7 @@ public enum Table implements ITable {
 	, label_release_all
 	, Release_labels
 	, artist_release_all
+	, Release_serieses
 	, Release_Artist
 	, EntityType
 	, Company

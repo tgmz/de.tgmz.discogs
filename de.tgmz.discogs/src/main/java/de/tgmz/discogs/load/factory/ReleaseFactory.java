@@ -16,6 +16,7 @@ import de.tgmz.discogs.domain.Master;
 import de.tgmz.discogs.domain.Release;
 import de.tgmz.discogs.domain.ReleaseCompany;
 import de.tgmz.discogs.domain.ReleaseExtraArtist;
+import de.tgmz.discogs.domain.Series;
 import de.tgmz.discogs.domain.SubTrack;
 import de.tgmz.discogs.domain.Track;
 import de.tgmz.discogs.load.factory.collections.CollectionFactory;
@@ -27,6 +28,7 @@ public class ReleaseFactory implements IFactory<Release> {
 	private CollectionFactory<ExtraArtist> easf;			// ExtraArtistSetFactory
 	private CollectionFactory<ReleaseCompany> rcsf;		// ReleaseCompanySetFactory
 	private MapFactory<Label, String> lmf;			// LabelMapFactory
+	private MapFactory<Series, String> smf;			// SeriesMapFactory
 	private CollectionFactory<ReleaseExtraArtist> reasf;	// ReleaseExtraArtistSetFactory
 	
 	public ReleaseFactory() {
@@ -35,6 +37,7 @@ public class ReleaseFactory implements IFactory<Release> {
 		rcsf = new CollectionFactory<>(new ReleaseCompanyFactory());
 		
 		lmf = new MapFactory<>(new BasicEntityFactory<>());
+		smf = new MapFactory<>(new BasicEntityFactory<>());
 		
 		reasf = new CollectionFactory<>(new ReleaseExtraArtistFactory());
 	}
@@ -46,6 +49,7 @@ public class ReleaseFactory implements IFactory<Release> {
 		}
 		
 		draft.setLabels(lmf.replaceAll(em, draft.getLabels()));
+		draft.setSerieses(smf.replaceAll(em, draft.getSerieses()));
 
 		draft.setArtists(asf.replaceAll(em, draft.getArtists()));
 		
