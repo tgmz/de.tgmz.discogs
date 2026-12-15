@@ -68,6 +68,9 @@ public class Track implements Serializable {
 	private Set<ExtraArtist> extraArtists;
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	@OrderBy(value = "subtracknumber_id")
+	@JoinTable(indexes = {
+		@Index(name = "Track_SubTrack_pkey", columnList = "subTracklist_release_id,subTracklist_sequence_id,subTracklist_subtracknumber_id", unique = true)	
+	})
 	private List<SubTrack> subTracklist;
 	@ManyToOne
 	@MapsId("releaseId")

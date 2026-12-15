@@ -45,7 +45,8 @@ public class Artist extends PrimaryEntity {
 	private String realname;
 	@ElementCollection
 	@JoinTable(indexes = {
-		@Index(name = "Artist_variations_name_idx", columnList = "variations")	
+		@Index(name = "Artist_variations_pkey", columnList = "Artist_id,variations", unique = true)	
+		, @Index(name = "Artist_variations_name_idx", columnList = "variations")	
 	})
 	private Set<String> variations;
 	@ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.MERGE)

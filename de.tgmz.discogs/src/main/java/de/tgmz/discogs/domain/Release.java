@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import jakarta.persistence.AssociationOverride;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -24,6 +25,7 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Index;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
@@ -40,11 +42,16 @@ import jakarta.persistence.Transient;
 		@Index(columnList = "title", name = "Release_title_idx"), 
 	})
 @AttributeOverride(name = "data_quality", column = @Column(columnDefinition = "smallint", nullable = false))
+@AssociationOverride(name = "genres", joinTable = @JoinTable(name = "Release_genres", indexes = @Index(name = "Release_genres_pkey", columnList = "Release_id,genres", unique = true)))
+@AssociationOverride(name = "styles", joinTable = @JoinTable(name = "Release_styles", indexes = @Index(name = "Release_styles_pkey", columnList = "Release_id,styles", unique = true)))
 public class Release extends Discogs {
 	@Transient
 	private static final long serialVersionUID = -8124211768010344837L;
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	@OrderBy(value = "sequence_id")
+	@JoinTable(indexes = {
+		@Index(name = "Release_Track_pkey", columnList = "tracklist_release_id,tracklist_sequence_id", unique = true)	
+	})
 	private List<Track> tracklist;
 	private boolean _main;
 	@ManyToOne
@@ -60,9 +67,9 @@ public class Release extends Discogs {
 	private Map<Label, String> labels;
 	@OneToMany(mappedBy = "release", cascade = CascadeType.ALL)
 	private Set<ReleaseCompany> releaseCompanies;
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Format> formats;
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<Identifier> identifiers;
 	@ElementCollection(fetch = FetchType.LAZY)
 	@Column(name = "catno")
