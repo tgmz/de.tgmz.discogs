@@ -47,6 +47,7 @@ public class DiscogsCsvTest extends DiscogsTest {
 		ForkJoinTask.invokeAll(af.create(Action.RECONCILE, Mode.DEPENDING));
 		ForkJoinTask.invokeAll(af.create(Action.CONSTRAINT));
 		ForkJoinTask.invokeAll(af.create(Action.INDEX));
+		ForkJoinTask.invokeAll(af.create(Action.INDEX));	// Ensure a mistankenly recreation don't break the whole process
 	}
 	
 	@AfterClass

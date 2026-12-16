@@ -9,6 +9,7 @@
 **********************************************************************/
 package de.tgmz.discogs.load;
 
+import java.sql.BatchUpdateException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -61,14 +62,7 @@ public class DatabaseAction extends RecursiveAction {
 				Statement stmt = conn.createStatement()) {
 			LOG.info("Processing <{}>", tableLog);
 
-			for (String sql : sqls) {
-				LOG.info("+-> {}", sql);
-
-				stmt.addBatch(sql);
-			}
-			
-			affected = IntStream.of(stmt.executeBatch()).sum();
-			
+			affected = executeBatch(conn);
 		} catch (SQLException e) {
 			LOG.error("{}: Execution failed: {}", tableLog, e.getMessage());
 		}
@@ -102,6 +96,37 @@ public class DatabaseAction extends RecursiveAction {
 
 	public ITable getTable() {
 		return table;
+	}
+	
+	private int executeBatch(Connection conn) throws SQLException {
+		List<String> sql0 = new LinkedList<>(sqls);
+		int succeeded = sql0.size();
+
+		int affected = 0;
+		
+		while (!sql0.isEmpty()) {
+			try (Statement stmt = conn.createStatement()) {
+				for (String sql : sqls) {
+					LOG.info("+-> {}", sql);
+
+					stmt.addBatch(sql);
+				}
+		
+				affected += IntStream.of(stmt.executeBatch()).sum();
+			} catch (BatchUpdateException e) {
+				LOG.warn("Batch failed with message {}", e.getMessage());
+				
+				succeeded = e.getUpdateCounts().length;
+				
+				for (int i = 0; i < succeeded; ++i) {
+					LOG.warn("Batch {} entry resulted in {}", i, e.getUpdateCounts()[i]);
+				}
+			}
+			
+			sql0 = sql0.subList(succeeded, sql0.size());
+		}
+			
+		return affected;
 	}
 	
 	@Override
