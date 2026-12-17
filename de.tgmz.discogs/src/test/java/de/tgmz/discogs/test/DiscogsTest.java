@@ -215,66 +215,83 @@ public abstract class DiscogsTest {
 	
 	@Test
 	public void testApplicableTracks() {
-		Track t = new Track();
 		ReleaseExtraArtist rea = new ReleaseExtraArtist();
 		
 		// Simple case
-		t.setPosition(null);
 		rea.setApplicableTracks(Set.of("1"));
-		assertFalse(rea.isApplicable(t.getPosition()));
+		assertFalse(rea.isApplicable(null));
 
-		t.setPosition("2");
 		rea.setApplicableTracks(Set.of("1", "2", "3"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("2"));
 
-		t.setPosition("7");
 		rea.setApplicableTracks(Set.of("6 to 9"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("7"));
 
-		t.setPosition("A7");
 		rea.setApplicableTracks(Set.of("A6 to A9"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("A7"));
 		
 		// Some more sophisticated stuff
-		t.setPosition("1.4");
 		rea.setApplicableTracks(Set.of("1.1 to 2.4"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("1.4"));
 
-		t.setPosition("1.4");
 		rea.setApplicableTracks(Set.of("1.5 to 1.19"));
-		assertFalse(rea.isApplicable(t.getPosition()));
+		assertFalse(rea.isApplicable("1.4"));
 
 		rea.setApplicableTracks(Set.of("2.1 to 2.2"));
-		assertFalse(rea.isApplicable(t.getPosition()));
+		assertFalse(rea.isApplicable("1.4"));
 		
-		t.setPosition("2.");
 		rea.setApplicableTracks(Set.of("1. to 13."));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("2."));
 
 		// The tricky part is that "A7" is lexicographically larger than "A10" 
 		// but logically "A1 to A10" should apply to position "A7"
-		t.setPosition("A7");
 		rea.setApplicableTracks(Set.of("A6 to A10"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("A7"));
 
-		t.setPosition("A4");
-		assertFalse(rea.isApplicable(t.getPosition()));
+		assertFalse(rea.isApplicable("A4"));
 
-		t.setPosition("14-9");
 		rea.setApplicableTracks(Set.of("10-8 to 16-15"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("14-9"));
 
-		t.setPosition("1-02");
 		rea.setApplicableTracks(Set.of("1-2"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("1-02"));
 
-		t.setPosition("1.02");
 		rea.setApplicableTracks(Set.of("1.1 to 2.3"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("1.02"));
 
-		t.setPosition("LP1-A2");
 		rea.setApplicableTracks(Set.of("LP1-A1 to LP1-A4"));
-		assertTrue(rea.isApplicable(t.getPosition()));
+		assertTrue(rea.isApplicable("LP1-A2"));
+		
+		rea.setApplicableTracks(Set.of("1", "3 - 10"));
+		
+		assertTrue(rea.isApplicable("1"));
+		assertFalse(rea.isApplicable("2"));
+		assertTrue(rea.isApplicable("4"));
+
+		rea.setApplicableTracks(Set.of("3 and 11"));
+		
+		assertTrue(rea.isApplicable("3"));
+		assertFalse(rea.isApplicable("2"));
+		assertTrue(rea.isApplicable("11"));
+		
+		rea.setApplicableTracks(Set.of("2-10 bis 2-32"));
+		assertTrue(rea.isApplicable("2-11"));
+		assertFalse(rea.isApplicable("1-13"));
+		
+		rea.setApplicableTracks(Set.of("2 to 5 and 7 to 9"));
+		assertTrue(rea.isApplicable("3"));
+		assertTrue(rea.isApplicable("9"));
+		assertFalse(rea.isApplicable("6"));
+		
+		rea.setApplicableTracks(Set.of("2 and 7 to 9"));
+		assertTrue(rea.isApplicable("2"));
+		assertTrue(rea.isApplicable("9"));
+		assertFalse(rea.isApplicable("6"));
+		
+		rea.setApplicableTracks(Set.of("2 to 5 and 7"));
+		assertTrue(rea.isApplicable("3"));
+		assertTrue(rea.isApplicable("7"));
+		assertFalse(rea.isApplicable("6"));
 	}
 	
 	@Test

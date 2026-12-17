@@ -13,6 +13,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -35,6 +36,21 @@ import jakarta.persistence.Transient;
 public class ReleaseExtraArtist implements IIdentifiable<ReleaseExtraArtistKey> {
 	@Transient
 	private static final long serialVersionUID = 1087312827584224994L;
+
+	@Transient
+	private static final String P_RANGE = new StringJoiner("\\s*)|(\\s+", "(\\s+", "\\s*)")
+											.add("[tT][oO]")		// e.g. "A1 to A3" case insensitive
+											.add("[bB][iI][sS]")	// e.g. "1 bis 3" (german)
+											.add("[àa]")			// dito, french/spanish
+											.add("\\-")				// e.g. "1 - 4"
+											.toString();
+	
+	@Transient
+	private static final String P_PAIR = new StringJoiner("\\s*)|(\\s+", "(\\s+", "\\s*)")
+											.add("[aAuU][nN][dD]")	// e.g. "A1 and A3" or "A1 und A3" (german) 
+											.add("[eE][tT]")		// e.g. "1 et 3" (french)
+											.add("[yY]")			// dito spanish
+											.toString();
 	
 	@Transient
 	private static final Pattern P = Pattern.compile("(\\d+)");
@@ -113,25 +129,56 @@ public class ReleaseExtraArtist implements IIdentifiable<ReleaseExtraArtistKey> 
 		Iterator<String> it = applicableTracks.iterator();
 		
 		while (it.hasNext() && !applicable) {
-			String[] range = it.next().split("\\s[Tt]o\\s*");	// e.g. "A1 to A3" case insensitive
+			String sat = it.next();	// Single Applicable Track
+			
+			String[] range = sat.split(P_RANGE);
 			
 			switch (range.length) {
 			case 1:
 				// Useful for position = 1.02 and applicable = 1.2
-				applicable = isApplicable(range[0], range[0], position);
+				applicable = isApplicableByRange(range[0], range[0], position);
 				break;
 			case 2:
-				applicable = isApplicable(range[0], range[1], position);
+				applicable = isApplicableByRange(range[0], range[1], position);
 				break;
 			default:
 				break;
+			}
+			
+			String[] p = sat.split(P_PAIR);
+			
+			if (p.length == 2) {
+				applicable = isApplicableByPair(p[0], p[1], position);
 			}
 		}
 		
 		return applicable;
 	}
+	
+	private boolean isApplicableByPair(String lefthandside, String righthandside, String position) {
+		String[] leftRange = lefthandside.split(P_RANGE);
+		String[] rightRange = righthandside.split(P_RANGE);
 
-	private boolean isApplicable(String lowerBound, String upperBound, String position) {
+		// Default: Something like "1 and 5"
+		String lhslb = leftRange[0];	// Left Hand Side Lower Bound
+		String lhsub = leftRange[0];	// Left Hand Side Upper Bound
+		String rhslb = rightRange[0];	// Right Hand Side Lower Bound
+		String rhsub = rightRange[0];	// Right Hand Side Upper Bound
+
+		// The left-hand-side specifies a range
+		if (leftRange.length == 2) {	// "7 to 12 and 15"
+			lhsub = leftRange[1];
+		}
+		
+		// The right-hand-side specifies a range
+		if (rightRange.length == 2) {	// "3 and 7 to 12"
+			rhsub = rightRange[1];
+		}
+		
+		return isApplicableByRange(lhslb, lhsub, position) || isApplicableByRange(rhslb, rhsub, position);
+	}
+
+	private boolean isApplicableByRange(String lowerBound, String upperBound, String position) {
 		try {
 			int ip = Integer.parseInt(position);
 			

@@ -271,7 +271,7 @@ public class ReleaseContentHandler extends DiscogsContentHandler<Release> {
 			break;
 		case "[releases, release, extraartists, artist, tracks]":
 			// Beware of duplicats
-			Arrays.stream(getChars().split("\\s*[,;]\\s*")).forEach(x -> releaseExtraArtist.getApplicableTracks().add(StringUtils.left(x, 255)));
+			Arrays.stream(getChars().split("\\s*[,;&]\\s*")).forEach(x -> releaseExtraArtist.getApplicableTracks().add(StringUtils.left(x, 255)));
 				
 			break;
 		case "[releases, release, tracklist, track, extraartists, artist, id]"
